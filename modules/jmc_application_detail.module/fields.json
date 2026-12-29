@@ -561,7 +561,7 @@
   "required" : false,
   "locked" : false,
   "display" : "select",
-  "choices" : [ [ "primary", "Teal" ], [ "dark", "Dark" ], [ "custom", "Custom colour" ] ],
+  "choices" : [ [ "primary", "Blue" ], [ "dark", "Pink" ], [ "custom", "Custom colour" ] ],
   "multiple" : false,
   "reordering_enabled" : true,
   "preset" : null,
@@ -577,7 +577,7 @@
   "type" : "color",
   "display_width" : null,
   "default" : {
-    "color" : "#E8522A",
+    "color" : "#FF3EB5",
     "opacity" : 100
   }
 }, {
@@ -589,7 +589,7 @@
   "type" : "color",
   "display_width" : null,
   "default" : {
-    "color" : "#231F20",
+    "color" : "#FFFFFF",
     "opacity" : 100
   }
 }, {
@@ -638,7 +638,7 @@
     "required" : false,
     "locked" : false,
     "display" : "select",
-    "choices" : [ [ "white", "White (#FFFFFF)" ], [ "sand", "Beige (#EDEAE7)" ], [ "teal", "Teal (#0E6475)" ] ],
+    "choices" : [ [ "white", "White (#FFFFFF)" ], [ "sand", "Ice (#EBFFFC)" ], [ "teal", "Ice fade (gradient)" ] ],
     "multiple" : false,
     "reordering_enabled" : true,
     "preset" : null,

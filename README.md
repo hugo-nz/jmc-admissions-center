@@ -55,6 +55,16 @@ It also rejects requests from other websites: the endpoint only accepts JSON bod
 
 **Advisors function.** `hubspot_owner_id` and `application_collaborator` store user IDs, and HubL can't turn those into names on a live page. The Application Detail module calls `POST /hs/serverless/admissions/advisors` with the deal ID. The function checks that the contact is logged in and owns that deal. It then returns names only, never IDs or email addresses, and only for the properties listed in `CONFIG.advisorProps` in `advisors.js`. If you point the module at a different property, add it to that list too.
 
+## Brand styling
+
+The pages use the **JMC: The Creative Academy** brand (Round 2 design).
+
+- **Where the styles live:** the shared CSS (colours, type, buttons, header, footer) is in two places that must stay identical: `modules/jmc_site_base.module/module.html`, for the sign-in and signed-out pages, and `page-templates/jmc-admissions.html`. The styles for sign-in pages follow it in the first file, and the Admissions Center styles follow it in the second. Upload styles for documents are in the Application Detail module.
+- **Header and footer:** the JMC Header and JMC Footer modules take their colours, type and logo from that shared CSS, so on these pages they show the new brand without being changed themselves. Pages built on other templates aren't affected.
+- **Colours:** set as variables at the top of the shared CSS. Main buttons are blue `#304CE6`, the header Apply button is PANTONE 806 C (`#FF3EB5` on screen) with white text, and "action needed" items are orange `#FF9C33` with dark text.
+- **Fonts:** Inter Tight and IBM Plex Mono (Google Fonts) stand in for Stabil Grotesk and MD System Mono. The brand fonts are already first in the font lists, so once they're licensed, adding their `@font-face` rules is enough.
+- **Logo:** the `jmc-logo` symbol, in the same two files, was traced from the supplied PNG. Replace its paths with the official SVG artwork when it's available.
+
 ## 1. CRM properties (HubSpot admin)
 
 1. **Create** a deal property **`jmc_documents_uploaded`** – *Multiple checkboxes*, with **exactly the same option values** as `jmc_document_status`. The function ticks these.
