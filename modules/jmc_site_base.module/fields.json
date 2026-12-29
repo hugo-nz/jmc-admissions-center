@@ -1,0 +1,12 @@
+[ {
+  "id" : "note",
+  "name" : "note",
+  "label" : "About this module",
+  "help_text" : "Loads the JMC fonts, colours, header/footer styles and logo for system pages. No settings needed.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+} ]

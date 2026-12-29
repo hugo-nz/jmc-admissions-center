@@ -1,0 +1,657 @@
+[ {
+  "id" : "back_label",
+  "name" : "back_label",
+  "label" : "Back link label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "All applications"
+}, {
+  "id" : "list_path",
+  "name" : "list_path",
+  "label" : "Applications page path",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "/admissions"
+}, {
+  "id" : "pipelines",
+  "name" : "pipelines",
+  "label" : "Pipelines to show",
+  "help_text" : "Pipeline names and/or IDs, separated by commas.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "default, Admissions Pipeline"
+}, {
+  "id" : "course_prop",
+  "name" : "course_prop",
+  "label" : "Course property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "course_applied__c"
+}, {
+  "id" : "intake_prop",
+  "name" : "intake_prop",
+  "label" : "Intake property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "preferred_intake_month_year__c"
+}, {
+  "id" : "campus_prop",
+  "name" : "campus_prop",
+  "label" : "Campus property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "campus_attending__c"
+}, {
+  "id" : "id_label",
+  "name" : "id_label",
+  "label" : "Application ID label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Application"
+}, {
+  "id" : "tracker_label",
+  "name" : "tracker_label",
+  "label" : "Progress tracker label (screen readers)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Application progress"
+}, {
+  "id" : "steps",
+  "name" : "steps",
+  "label" : "Progress steps",
+  "help_text" : "Groups the Admissions Pipeline stages into steps applicants understand. List stage names and/or stage IDs, separated by commas.",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 10,
+    "sorting_label_field" : null,
+    "default" : 6
+  },
+  "children" : [ {
+    "id" : "steps.step_label",
+    "name" : "step_label",
+    "label" : "Step label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Step"
+  }, {
+    "id" : "steps.stages",
+    "name" : "stages",
+    "label" : "Pipeline stages in this step",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "step_label" : "Submitted",
+    "stages" : "New Application, 2870667734, Initial Review / Application Received, 2870667735, Awaiting Information, 2870667736"
+  }, {
+    "step_label" : "Interview",
+    "stages" : "Admissions Interview, 2870667737"
+  }, {
+    "step_label" : "Academic review",
+    "stages" : "Academic Review, 2870667738"
+  }, {
+    "step_label" : "Offer",
+    "stages" : "Offer Sent, 2870667739, Offer Accepted Enrolment Pending, 2870667740"
+  }, {
+    "step_label" : "Enrolling",
+    "stages" : "Invoice Issued, 2947208677, CoE Issued, 2950147540, Enrolment Commenced, 2870667741"
+  }, {
+    "step_label" : "Enrolled",
+    "stages" : "Enrolment Complete, 2870667742"
+  } ]
+}, {
+  "id" : "special_states",
+  "name" : "special_states",
+  "label" : "Stages shown as a message",
+  "help_text" : "Stages that replace the progress steps with a status and message.",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "special_states.stages",
+    "name" : "stages",
+    "label" : "Pipeline stages",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "special_states.status_label",
+    "name" : "status_label",
+    "label" : "Status label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Closed"
+  }, {
+    "id" : "special_states.message",
+    "name" : "message",
+    "label" : "Message",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "stages" : "Deferred, 2870667743",
+    "status_label" : "Deferred",
+    "message" : "Your application has been deferred. We’ll be in touch about your new intake."
+  }, {
+    "stages" : "Closed Lost, closedlost",
+    "status_label" : "Closed",
+    "message" : "This application is closed. Contact Admissions if you have any questions."
+  } ]
+}, {
+  "id" : "action_stages",
+  "name" : "action_stages",
+  "label" : "Stages that need action from the applicant",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Awaiting Information, 2870667736"
+}, {
+  "id" : "action_heading",
+  "name" : "action_heading",
+  "label" : "Action needed heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Action needed"
+}, {
+  "id" : "action_message",
+  "name" : "action_message",
+  "label" : "Action needed message",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We need something from you to keep your application moving. Upload the documents listed below, or contact Admissions if you have questions."
+}, {
+  "id" : "details_heading",
+  "name" : "details_heading",
+  "label" : "Details heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Application details"
+}, {
+  "id" : "details",
+  "name" : "details",
+  "label" : "Application details shown",
+  "help_text" : "Deal properties shown read-only to the applicant. Use the property’s internal name.",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 20,
+    "sorting_label_field" : null,
+    "default" : 7
+  },
+  "children" : [ {
+    "id" : "details.detail_label",
+    "name" : "detail_label",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Detail"
+  }, {
+    "id" : "details.prop_name",
+    "name" : "prop_name",
+    "label" : "Deal property internal name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "detail_label" : "Application ID",
+    "prop_name" : "hs_object_id"
+  }, {
+    "detail_label" : "Course",
+    "prop_name" : "course_applied__c"
+  }, {
+    "detail_label" : "Major",
+    "prop_name" : "course_major"
+  }, {
+    "detail_label" : "Intake",
+    "prop_name" : "preferred_intake_month_year__c"
+  }, {
+    "detail_label" : "Commencement date",
+    "prop_name" : "intake_commencement_date__c"
+  }, {
+    "detail_label" : "Campus",
+    "prop_name" : "campus_attending__c"
+  }, {
+    "detail_label" : "Study mode",
+    "prop_name" : "study_mode_pl__c"
+  }, {
+    "detail_label" : "Submitted",
+    "prop_name" : "application_submit_date__c"
+  } ]
+}, {
+  "id" : "empty_value",
+  "name" : "empty_value",
+  "label" : "Shown when a detail is blank",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "—"
+}, {
+  "id" : "advisors_heading",
+  "name" : "advisors_heading",
+  "label" : "Advisors heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Your advisors"
+}, {
+  "id" : "owner_prop",
+  "name" : "owner_prop",
+  "label" : "Advisor property 1 (internal name)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "hubspot_owner_id"
+}, {
+  "id" : "owner_label",
+  "name" : "owner_label",
+  "label" : "Advisor role 1",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Future Student Advisor"
+}, {
+  "id" : "collab_prop",
+  "name" : "collab_prop",
+  "label" : "Advisor property 2 (internal name)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "application_collaborator"
+}, {
+  "id" : "collab_label",
+  "name" : "collab_label",
+  "label" : "Advisor role 2",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Onboarding Advisor"
+}, {
+  "id" : "advisor_hide",
+  "name" : "advisor_hide",
+  "label" : "Never show these users",
+  "help_text" : "Names separated by commas, e.g. system or team users.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Integration User, Muse, JMC Student Advisors, JMC INDONESIA"
+}, {
+  "id" : "advisors_endpoint",
+  "name" : "advisors_endpoint",
+  "label" : "Advisors lookup endpoint",
+  "help_text" : "Looks up advisor names HubSpot only provides as user IDs.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "/hs/serverless/admissions/advisors"
+}, {
+  "id" : "advisors_note",
+  "name" : "advisors_note",
+  "label" : "Advisors note (optional)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "docs_heading",
+  "name" : "docs_heading",
+  "label" : "Documents heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Documents"
+}, {
+  "id" : "docs_intro",
+  "name" : "docs_intro",
+  "label" : "Documents intro",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Upload each document we’ve asked for. We’ll review it and update the status here."
+}, {
+  "id" : "required_prop",
+  "name" : "required_prop",
+  "label" : "Required documents property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "jmc_document_status"
+}, {
+  "id" : "uploaded_prop",
+  "name" : "uploaded_prop",
+  "label" : "Uploaded documents property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "jmc_documents_uploaded"
+}, {
+  "id" : "verified_prop",
+  "name" : "verified_prop",
+  "label" : "Verified documents property (optional)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "jmc_documents_verified"
+}, {
+  "id" : "status_missing",
+  "name" : "status_missing",
+  "label" : "Status: not received",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Not received"
+}, {
+  "id" : "status_uploaded",
+  "name" : "status_uploaded",
+  "label" : "Status: uploaded",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Uploaded – awaiting review"
+}, {
+  "id" : "status_untracked",
+  "name" : "status_untracked",
+  "label" : "Status: can’t be uploaded here",
+  "help_text" : "Shown when Track received is not ticked for the document in the jmc_documents table.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Contact Admissions"
+}, {
+  "id" : "status_verified",
+  "name" : "status_verified",
+  "label" : "Status: verified",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Verified"
+}, {
+  "id" : "none_required",
+  "name" : "none_required",
+  "label" : "Text when no documents are required",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Your document list isn’t ready yet. Please check back here, or contact Admissions if you have questions."
+}, {
+  "id" : "all_done",
+  "name" : "all_done",
+  "label" : "Text when everything is uploaded",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Thanks — we’ve received everything we asked for."
+}, {
+  "id" : "file_label",
+  "name" : "file_label",
+  "label" : "File field label (screen readers)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Choose a file for"
+}, {
+  "id" : "file_hint",
+  "name" : "file_hint",
+  "label" : "File hint",
+  "help_text" : "{mb} is replaced with the size limit.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "PDF, JPG or PNG, up to {mb} MB."
+}, {
+  "id" : "replace_text",
+  "name" : "replace_text",
+  "label" : "Link to upload another file",
+  "help_text" : "Shown under an uploaded document until staff verify it.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Send another file"
+}, {
+  "id" : "button_text",
+  "name" : "button_text",
+  "label" : "Upload button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Upload"
+}, {
+  "id" : "busy_text",
+  "name" : "busy_text",
+  "label" : "Button text while uploading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Uploading…"
+}, {
+  "id" : "button_style",
+  "name" : "button_style",
+  "label" : "Upload button style",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "primary", "Teal" ], [ "dark", "Dark" ], [ "custom", "Custom colour" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "primary"
+}, {
+  "id" : "button_custom_bg",
+  "name" : "button_custom_bg",
+  "label" : "Custom button background",
+  "required" : false,
+  "locked" : false,
+  "type" : "color",
+  "display_width" : null,
+  "default" : {
+    "color" : "#E8522A",
+    "opacity" : 100
+  }
+}, {
+  "id" : "button_custom_text",
+  "name" : "button_custom_text",
+  "label" : "Custom button text colour",
+  "required" : false,
+  "locked" : false,
+  "type" : "color",
+  "display_width" : null,
+  "default" : {
+    "color" : "#231F20",
+    "opacity" : 100
+  }
+}, {
+  "id" : "endpoint",
+  "name" : "endpoint",
+  "label" : "Upload endpoint",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "/hs/serverless/admissions/documents"
+}, {
+  "id" : "max_mb",
+  "name" : "max_mb",
+  "label" : "Maximum file size (MB)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 1,
+  "max" : 4,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 4
+}, {
+  "id" : "not_found_text",
+  "name" : "not_found_text",
+  "label" : "Text when the application isn’t found",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We couldn’t find that application."
+}, {
+  "id" : "style",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "style.background",
+    "name" : "background",
+    "label" : "Background colour",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "white", "White (#FFFFFF)" ], [ "sand", "Beige (#EDEAE7)" ], [ "teal", "Teal (#0E6475)" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "white"
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "background" : "white"
+  }
+} ]

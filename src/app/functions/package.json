@@ -1,0 +1,6 @@
+{
+  "name": "jmc-admissions-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JMC Admissions Center – applicant document upload function (no external dependencies)"
+}

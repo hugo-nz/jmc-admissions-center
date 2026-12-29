@@ -1,0 +1,34 @@
+{% set bgc = {"sand":" bg-sand","teal":" bg-struct"} %}{% set rc = request_contact %}
+{% set logged = rc and rc.is_logged_in %}
+{% set cid = (rc.hs_object_id or rc.vid or rc.contact_vid) if logged else "" %}
+{# First name: request_contact may not carry contact properties, so fall back to a direct lookup of the logged-in contact #}
+{% set fname = "" %}
+{% if logged %}
+  {% set fname = (rc.firstname or (contact.firstname if contact else "") or "")|string|trim %}
+  {% if not fname and cid %}{% set crec = crm_object("contact", cid, "firstname") %}{% set fname = ((crec.firstname if crec else "") or "")|string|trim %}{% endif %}
+{% elif is_in_editor %}
+  {% set fname = "Alex" %}
+{% endif %}
+{% set fname = fname|striptags %}
+{% set greet = module.greeting|replace("{firstname}", fname) if fname else module.greeting_fallback %}
+<section class="mod adm-hero{{ bgc[module.style.background] }}">
+  <div class="wrap">
+    <div class="adm-hero-in">
+      <div>
+        <p class="mono adm-eyebrow"><span class="sq"></span>{{ module.eyebrow }}</p>
+        <h1 class="adm-h1">{{ greet }}</h1>
+        {% if module.lead %}<p class="lead adm-lead">{{ module.lead }}</p>{% endif %}
+      </div>
+      <div class="adm-hero-side">
+        {% if logged or is_in_editor %}<a class="adm-logout mono" href="/_hcms/mem/logout?redirect_url={{ module.logout_redirect|urlencode }}">{{ module.logout_label }} <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{% endif %}
+        {% if module.help_text %}<p class="adm-help">{{ module.help_text }}{% if module.help_link_text %} <a class="link" href="{{ module.help_link.url.href }}">{{ module.help_link_text }}</a>{% endif %}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% require_css %}
+<style>
+.adm-hero .adm-hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px}
+@container site (max-width: 1180px){.adm-hero .adm-hero-in{grid-template-columns:minmax(0,1fr);gap:28px}.adm-hero .adm-hero-side{align-items:flex-start;text-align:left}}
+</style>
+{% end_require_css %}

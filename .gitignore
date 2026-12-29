@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+hubspot.config.yml
+*.log
+preview-sign-in.html

@@ -1,0 +1,8 @@
+{
+  "global" : false,
+  "content_types" : [ "ANY" ],
+  "host_template_types" : [ "ANY" ],
+  "module_id" : 415096398282,
+  "label" : "JMC Admissions Header",
+  "is_available_for_new_content" : true
+}

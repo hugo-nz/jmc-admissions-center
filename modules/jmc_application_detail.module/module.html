@@ -1,0 +1,241 @@
+{% set bgc = {"sand":" bg-sand","teal":" bg-struct"} %}{% set rc = request_contact %}
+{% set logged = rc and rc.is_logged_in %}
+{% set cid = (rc.hs_object_id or rc.vid or rc.contact_vid) if logged else "" %}
+{% set aid = (request.query_dict.id or "")|string|trim %}
+{% set aid_ok = aid and ((aid|int)|string) == aid %}
+{% set plist = [] %}{% for p in ["dealname","dealstage","pipeline","hs_object_id", module.course_prop, module.intake_prop, module.campus_prop, module.required_prop, module.uploaded_prop, module.verified_prop, module.owner_prop, module.collab_prop] %}{% if p and p not in plist %}{% do plist.append(p) %}{% endif %}{% endfor %}
+{% for x in module.details %}{% if x.prop_name and x.prop_name not in plist %}{% do plist.append(x.prop_name) %}{% endif %}{% endfor %}
+{% set found = [] %}
+{% if logged and cid and aid_ok %}
+  {% set q = crm_associations(cid, "HUBSPOT_DEFINED", 4, "limit=50", plist|join(",")) %}
+  {% for d in (q.results if q and q.results else []) %}
+    {% set pv = (d.pipeline or "")|string|trim|lower %}{% set pok = [] %}{% for x in (module.pipelines or "").split(",") %}{% if x|trim|lower == pv %}{% do pok.append(1) %}{% endif %}{% endfor %}
+    {% if pok and ((d.hs_object_id or d.id)|string) == aid %}{% do found.append(d) %}{% endif %}
+  {% endfor %}
+{% elif is_in_editor %}
+  {% do found.append({"hs_object_id":"10001","dealname":"Sample application","dealstage":"Awaiting Information","pipeline":"default","course_applied__c":"Film & Television Production","course_major":"Directing","preferred_intake_month_year__c":"February 2027","intake_commencement_date__c":"22 February 2027","campus_attending__c":"Sydney","study_mode_pl__c":"Full time","application_submit_date__c":"12 November 2026","jmc_document_status":"Document 1;Document 2;Document 3","jmc_documents_uploaded":"Document 1","jmc_documents_verified":"","hubspot_owner_id":"Jordan Sample","application_collaborator":"Casey Sample"}) %}
+{% endif %}
+{% set rdef = crm_property_definition("deal", module.required_prop) %}
+{% set dopts = rdef.options if rdef and rdef.options else [] %}
+{% set bstyle = module.button_style or "primary" %}
+<section class="mod sec adm-app{{ bgc[module.style.background] }}">
+  <div class="wrap">
+    <a class="adm-back mono" href="{{ module.list_path }}"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>{{ module.back_label }}</a>
+    {% if is_in_editor %}<p class="adm-note">Editor preview: showing a sample application. Applicants only ever see applications linked to their own contact record.</p>{% endif %}
+    {% if not logged and not is_in_editor %}
+      <div class="adm-empty"><p>Please log in to see this application.</p><a class="btn btn-primary" href="/_hcms/mem/login?redirect_url={{ (request.path ~ '?' ~ request.query)|urlencode }}">Log in</a></div>
+    {% elif not found %}
+      <div class="adm-empty"><p>{{ module.not_found_text }}</p><a class="btn btn-primary" href="{{ module.list_path }}">{{ module.back_label }}</a></div>
+    {% else %}
+    {% set d = found|first %}
+    {% set did = (d.hs_object_id or d.id)|string %}
+    {% set st = (d.dealstage or "")|string|replace("&amp;", "&")|trim|lower %}
+  {% set stepi = [] %}{% for s in module.steps %}{% set si = loop.index0 %}{% for x in (s.stages or "").split(",") %}{% if x|trim|lower == st and st %}{% do stepi.append(si) %}{% endif %}{% endfor %}{% endfor %}
+  {% set spec = [] %}{% for s in module.special_states %}{% for x in (s.stages or "").split(",") %}{% if x|trim|lower == st and st %}{% do spec.append(s) %}{% endif %}{% endfor %}{% endfor %}
+  {% set act = [] %}{% for x in (module.action_stages or "").split(",") %}{% if x|trim|lower == st and st %}{% do act.append(1) %}{% endif %}{% endfor %}
+    {% set cur = stepi|last if stepi else -1 %}
+    {% set v_req = d[module.required_prop] %}{% set its_req = [] %}{% if v_req is string %}{% set s_req = v_req|replace("&amp;", "&") %}{% for it in s_req.split(";") %}{% do its_req.append(it) %}{% endfor %}{% elif v_req %}{% for it in v_req %}{% do its_req.append(it|string|replace("&amp;", "&")) %}{% endfor %}{% endif %}{% set f_req = (its_req|first or "")|string|trim %}{% if its_req|length == 1 and f_req is string_startingwith "[" and f_req is string_endingwith "]" %}{% set its_req = [] %}{% set b_req = f_req|replace("[", "")|replace("]", "") %}{% for it in b_req.split(",") %}{% do its_req.append(it) %}{% endfor %}{% endif %}{% set req = [] %}{% for it in its_req %}{% set itn = it|trim %}{% if itn %}{% set om = [] %}{% for oo in dopts %}{% if itn == (oo.value|string) or itn|lower == (oo.label|string|lower) %}{% do om.append(oo.value|string) %}{% endif %}{% endfor %}{% do req.append(om|first if om else itn) %}{% endif %}{% endfor %}
+    {% set v_upl = d[module.uploaded_prop] %}{% set its_upl = [] %}{% if v_upl is string %}{% set s_upl = v_upl|replace("&amp;", "&") %}{% for it in s_upl.split(";") %}{% do its_upl.append(it) %}{% endfor %}{% elif v_upl %}{% for it in v_upl %}{% do its_upl.append(it|string|replace("&amp;", "&")) %}{% endfor %}{% endif %}{% set f_upl = (its_upl|first or "")|string|trim %}{% if its_upl|length == 1 and f_upl is string_startingwith "[" and f_upl is string_endingwith "]" %}{% set its_upl = [] %}{% set b_upl = f_upl|replace("[", "")|replace("]", "") %}{% for it in b_upl.split(",") %}{% do its_upl.append(it) %}{% endfor %}{% endif %}{% set upl = [] %}{% for it in its_upl %}{% set itn = it|trim %}{% if itn %}{% set om = [] %}{% for oo in dopts %}{% if itn == (oo.value|string) or itn|lower == (oo.label|string|lower) %}{% do om.append(oo.value|string) %}{% endif %}{% endfor %}{% do upl.append(om|first if om else itn) %}{% endif %}{% endfor %}
+    {% set v_ver = (d[module.verified_prop] if module.verified_prop else "") %}{% set its_ver = [] %}{% if v_ver is string %}{% set s_ver = v_ver|replace("&amp;", "&") %}{% for it in s_ver.split(";") %}{% do its_ver.append(it) %}{% endfor %}{% elif v_ver %}{% for it in v_ver %}{% do its_ver.append(it|string|replace("&amp;", "&")) %}{% endfor %}{% endif %}{% set f_ver = (its_ver|first or "")|string|trim %}{% if its_ver|length == 1 and f_ver is string_startingwith "[" and f_ver is string_endingwith "]" %}{% set its_ver = [] %}{% set b_ver = f_ver|replace("[", "")|replace("]", "") %}{% for it in b_ver.split(",") %}{% do its_ver.append(it) %}{% endfor %}{% endif %}{% set ver = [] %}{% for it in its_ver %}{% set itn = it|trim %}{% if itn %}{% set om = [] %}{% for oo in dopts %}{% if itn == (oo.value|string) or itn|lower == (oo.label|string|lower) %}{% do om.append(oo.value|string) %}{% endif %}{% endfor %}{% do ver.append(om|first if om else itn) %}{% endif %}{% endfor %}
+    {# Documents without "Track received" in the HubDB list have no visible option on the uploaded property, so they can't be uploaded here #}
+    {% set udef = crm_property_definition("deal", module.uploaded_prop) %}{% set tracked = [] %}{% for oo in (udef.options if udef and udef.options else []) %}{% if not oo.hidden %}{% do tracked.append(oo.value|string) %}{% endif %}{% endfor %}
+    {% if is_in_editor or not tracked %}{% set tracked = req %}{% endif %}
+    {# The upload endpoint accepts files up to 4 MB, so never offer more #}
+    {% set mb = module.max_mb if module.max_mb and module.max_mb < 4 else 4 %}
+    {% set outstanding = [] %}{% for r in req %}{% if r in tracked and r not in upl and r not in ver %}{% do outstanding.append(r) %}{% endif %}{% endfor %}
+    {% set untracked = [] %}{% for r in req %}{% if r not in tracked and r not in upl and r not in ver %}{% do untracked.append(r) %}{% endif %}{% endfor %}
+    {# Advisors: owner fields may arrive as owner IDs or names, as text or a list; map IDs to names via the property options #}
+    {% set hide = [] %}{% for x in (module.advisor_hide or "").split(",") %}{% if x|trim %}{% do hide.append(x|trim|lower) %}{% endif %}{% endfor %}
+    {% set advisors = [] %}
+    {% for pair in [[module.owner_prop, module.owner_label], [module.collab_prop, module.collab_label]] %}
+      {% if pair[0] %}
+        {% set pdef = crm_property_definition("deal", pair[0]) %}{% set popts = pdef.options if pdef and pdef.options else [] %}
+        {% set pv = d[pair[0]] %}{% set praw = [] %}
+        {% if pv is string %}{% set ps = pv|replace("&amp;", "&") %}{% for it in ps.split(";") %}{% do praw.append(it) %}{% endfor %}{% elif pv %}{% for it in pv %}{% do praw.append(it|string|replace("&amp;", "&")) %}{% endfor %}{% endif %}
+        {% set pf = (praw|first or "")|string|trim %}{% if praw|length == 1 and pf is string_startingwith "[" and pf is string_endingwith "]" %}{% set praw = [] %}{% set pb = pf|replace("[", "")|replace("]", "") %}{% for it in pb.split(",") %}{% do praw.append(it) %}{% endfor %}{% endif %}
+        {% set names = [] %}{% set pend = [] %}
+        {% for it in praw %}{% set itn = it|trim %}{% if itn %}
+          {% set nm = [] %}{% for oo in popts %}{% if itn == (oo.value|string) or itn|lower == (oo.label|string|lower) %}{% do nm.append(oo.label) %}{% endif %}{% endfor %}
+          {% set nmv = (nm|first if nm else itn)|string %}
+          {% set already = [] %}{% for a2 in advisors %}{% if nmv in a2.names %}{% do already.append(1) %}{% endif %}{% endfor %}
+          {% set isid = ((nmv|int)|string == nmv) %}
+          {% if isid %}{% do pend.append(1) %}{% elif nmv|lower not in hide and nmv not in names and not already %}{% do names.append(nmv) %}{% endif %}
+        {% endif %}{% endfor %}
+        {% if names or pend or not is_in_editor %}{% do advisors.append({"role": pair[1], "names": names, "prop": pair[0], "pending": (pend|length > 0 or not names)}) %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    <header class="app-head">
+      <p class="mono">{{ module.id_label }} {{ did }}</p>
+      <h2 class="app-title">{{ d[module.course_prop] or d.dealname }}</h2>
+      <p class="app-meta mono">{% if d[module.intake_prop] %}<span>{{ d[module.intake_prop] }}</span>{% endif %}{% if d[module.campus_prop] %}<span>{{ d[module.campus_prop] }}</span>{% endif %}</p>
+    </header>
+
+    {% if spec %}
+      <div class="adm-alert adm-alert-muted"><p class="mono">{{ (spec|first).status_label }}</p><p>{{ (spec|first).message }}</p></div>
+    {% else %}
+      <ol class="adm-track" aria-label="{{ module.tracker_label }}">
+        {% for s in module.steps %}<li class="{% if loop.index0 < cur %}done{% elif loop.index0 == cur %}current{% endif %}"{% if loop.index0 == cur %} aria-current="step"{% endif %}><span class="dot" aria-hidden="true"></span><span class="t">{{ s.step_label }}</span></li>{% endfor %}
+      </ol>
+      {% if act or outstanding %}<div class="adm-alert"><p class="mono">{{ module.action_heading }}</p><p>{{ module.action_message }}</p></div>{% endif %}
+    {% endif %}
+
+    <div class="app-grid">
+      <div class="app-col">
+      <div class="app-panel">
+        <h3 class="app-h3">{{ module.details_heading }}</h3>
+        <dl class="app-dl">
+          {% for x in module.details %}{% set v = d[x.prop_name] if x.prop_name else "" %}
+          <div><dt class="mono">{{ x.detail_label }}</dt><dd>{{ v if v else module.empty_value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+      {% if advisors %}
+      {% set anynames = [] %}{% set anypend = [] %}{% for a2 in advisors %}{% if a2.names %}{% do anynames.append(1) %}{% endif %}{% if a2.pending %}{% do anypend.append(1) %}{% endif %}{% endfor %}
+      <div class="app-panel app-advisors"{% if not anynames %} hidden{% endif %} data-pending="{{ 'true' if anypend and not is_in_editor else 'false' }}" data-endpoint="{{ module.advisors_endpoint|escape }}" data-deal="{{ did }}" data-hide="{{ module.advisor_hide|escape }}">
+        <h3 class="app-h3">{{ module.advisors_heading }}</h3>
+        <dl class="app-dl">
+          {% for a2 in advisors %}<div class="adv-row" data-adv-prop="{{ a2.prop|escape }}"{% if not a2.names %} hidden{% endif %}><dt class="mono">{{ a2.role }}</dt><dd>{{ a2.names|join(", ") }}</dd></div>{% endfor %}
+        </dl>
+        {% if module.advisors_note %}<p class="adv-note">{{ module.advisors_note }}</p>{% endif %}
+      </div>
+      {% endif %}
+      </div>
+
+      <div class="app-panel app-docs-panel" id="documents">
+        <h3 class="app-h3">{{ module.docs_heading }}</h3>
+        {% if not req %}
+          <p class="doc-none">{{ module.none_required }}</p>
+        {% else %}
+          {% if module.docs_intro %}<p class="doc-intro">{{ module.docs_intro }}</p>{% endif %}
+          {% set open = [] %}{% for r in req %}{% if r in tracked and r not in ver %}{% do open.append(r) %}{% endif %}{% endfor %}
+          {% if open and not spec %}<p class="doc-hint">{{ module.file_hint|replace("{mb}", mb) }}</p>{% endif %}
+          <ul class="doc-list">
+          {% for r in req %}
+            {% set lab = [] %}{% for o in dopts %}{% if (o.value|string) == r %}{% do lab.append(o.label) %}{% endif %}{% endfor %}
+            {% set dlabel = lab|first if lab else r %}
+            {% set stt = "verified" if r in ver else ("uploaded" if r in upl else ("missing" if r in tracked else "untracked")) %}
+            <li class="doc doc-{{ stt }}" data-doc="{{ r|escape }}">
+              <div class="doc-top"><span class="doc-name">{{ dlabel }}</span><span class="doc-status mono" data-uploaded="{{ module.status_uploaded|escape }}">{% if stt == "verified" %}{{ module.status_verified }}{% elif stt == "uploaded" %}{{ module.status_uploaded }}{% elif stt == "untracked" %}{{ module.status_untracked }}{% else %}{{ module.status_missing }}{% endif %}</span></div>
+              {% if r in open and not spec %}
+              {% if stt == "uploaded" %}<details class="doc-more"><summary>{{ module.replace_text }}</summary>{% endif %}
+              <form class="doc-form doc-row-form" novalidate data-endpoint="{{ module.endpoint|escape }}" data-deal="{{ did }}" data-doc="{{ r|escape }}" data-replace="{{ module.replace_text|escape }}" data-max="{{ mb }}" data-editor="{{ 'true' if is_in_editor else 'false' }}">
+                <label class="doc-file"><span class="sr-only">{{ module.file_label }}: {{ dlabel }}</span>
+                  <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+                </label>
+                <button type="submit" class="btn btn-{{ bstyle }}"{% if bstyle == "custom" %} style="--btn-bg:{{ module.button_custom_bg.color or '#E8522A' }};--btn-fg:{{ module.button_custom_text.color or '#231F20' }}"{% endif %} data-busy="{{ module.busy_text|escape }}">{{ module.button_text }}</button>
+                <p class="doc-msg" role="status" aria-live="polite"></p>
+              </form>
+              {% if stt == "uploaded" %}</details>{% endif %}
+              {% endif %}
+            </li>
+          {% endfor %}
+          </ul>
+          <p class="doc-done"{% if outstanding or untracked %} hidden{% endif %}>{{ module.all_done }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% require_css %}
+<style>
+.app-col{display:grid;gap:32px;align-content:start;min-width:0}
+.app-advisors .adv-note{margin-top:16px;font-size:14px;color:var(--grey)}
+.app-advisors[hidden],.app-advisors .adv-row[hidden]{display:none}
+.app-docs-panel .doc{display:block}
+.app-docs-panel .doc-top{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.app-docs-panel .doc-hint{margin:-6px 0 16px}
+.app-docs-panel .doc-row-form{background:var(--sand);padding:14px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.app-docs-panel .doc-row-form input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--dark);background:var(--white);font-size:14px}
+.app-docs-panel .doc-row-form input[type=file]:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.app-docs-panel .doc-row-form .btn{padding:12px 18px;justify-self:start}
+.app-docs-panel .doc-row-form .btn[disabled]{opacity:.6;cursor:progress}
+.app-docs-panel .doc-row-form .doc-msg{grid-column:1/-1}
+.app-docs-panel .doc-more{margin-top:10px;font-size:14px}
+.app-docs-panel .doc-more summary{cursor:pointer;text-decoration:underline}
+.app-docs-panel .doc-more summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.app-docs-panel .doc-ok{margin-top:10px;font-weight:700;color:var(--struct)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@container site (max-width: 600px){.app-docs-panel .doc-row-form{grid-template-columns:1fr}.app-docs-panel .doc-top{flex-wrap:wrap}}
+</style>
+{% end_require_css %}
+{% require_js position="footer" %}
+<script>
+(function(){
+  if (window.__jmcDocUpload) return; window.__jmcDocUpload = true;
+  var TYPES = {'application/pdf':1,'image/jpeg':1,'image/png':1};
+  function loadAdvisors(){
+    document.querySelectorAll('.app-advisors[data-pending="true"]').forEach(function(panel){
+      var hide = (panel.dataset.hide || '').split(',').map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean);
+      fetch(panel.dataset.endpoint, { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ dealId: panel.dataset.deal }) })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (!j || !j.ok || !j.advisors) { if (window.console) console.warn('Advisors lookup failed', j && j.error); return; }
+          var shown = 0;
+          panel.querySelectorAll('.adv-row').forEach(function(row){
+            var dd = row.querySelector('dd');
+            var names = (dd.textContent || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+            (j.advisors[row.dataset.advProp] || []).forEach(function(n){ if (n && names.indexOf(n) < 0 && hide.indexOf(n.toLowerCase()) < 0) names.push(n); });
+            if (names.length) { dd.textContent = names.join(', '); row.hidden = false; shown++; }
+          });
+          if (shown) panel.hidden = false;
+        })
+        .catch(function(){});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadAdvisors); else loadAdvisors();
+  // Phone photos are often over the limit, so shrink them in the browser instead of turning them away.
+  function shrink(file, type, max){
+    if (file.size <= max || type === 'application/pdf' || !window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(function(img){
+      var k = Math.min(1, 2600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      return new Promise(function(done){ c.toBlob(function(b){ done(b || file); }, 'image/jpeg', 0.88); });
+    }).catch(function(){ return file; });
+  }
+  function msg(f, text, bad){ var m=f.querySelector('.doc-msg'); m.textContent=text; m.classList.toggle('is-error', !!bad); m.classList.toggle('is-ok', !bad && !!text); }
+  document.addEventListener('submit', function(e){
+    var f = e.target.closest && e.target.closest('.doc-row-form'); if (!f) return;
+    e.preventDefault();
+    if (f.dataset.editor === 'true') { msg(f, 'Uploads are turned off in the editor preview.', true); return; }
+    var input = f.querySelector('input[type=file]'), btn = f.querySelector('button');
+    var file = input.files && input.files[0];
+    if (!file) { msg(f, 'Choose a file to upload.', true); input.focus(); return; }
+    var type = file.type || (/\.pdf$/i.test(file.name) ? 'application/pdf' : /\.png$/i.test(file.name) ? 'image/png' : /\.jpe?g$/i.test(file.name) ? 'image/jpeg' : '');
+    if (!TYPES[type]) { msg(f, 'Please upload a PDF, JPG or PNG file.', true); return; }
+    var max = parseFloat(f.dataset.max || '4') * 1048576;
+    var label = btn.textContent; btn.disabled = true; input.disabled = true; btn.textContent = btn.dataset.busy || 'Uploading…'; msg(f, '');
+    var reset = function(){ btn.disabled = false; input.disabled = false; btn.textContent = label; };
+    shrink(file, type, max).then(function(blob){
+    if (blob.size > max) { reset(); msg(f, 'That file is too large. Files must be ' + f.dataset.max + ' MB or smaller.', true); return; }
+    if (blob !== file) type = 'image/jpeg';
+    var reader = new FileReader();
+    reader.onerror = function(){ reset(); msg(f, 'We couldn’t read that file. Please try another.', true); };
+    reader.onload = function(){
+      var data = String(reader.result).split(',')[1] || '';
+      fetch(f.dataset.endpoint, { method:'POST', credentials:'same-origin',
+        headers:{'Content-Type':'application/json','X-Requested-With':'jmc-admissions'},
+        body: JSON.stringify({ dealId: f.dataset.deal, docType: f.dataset.doc, fileName: file.name, contentType: type, data: data }) })
+      .then(function(r){ return r.json().catch(function(){ return { ok:false }; }).then(function(j){ j.status = r.status; return j; }); })
+      .then(function(j){
+        if (!j.ok) { reset(); msg(f, j.message || (j.status === 401 ? 'Your session has ended. Please log in again.' : 'Something went wrong (error ' + j.status + '). Please try again, or contact Admissions if it keeps happening.'), true); return; }
+        var li = f.closest('.doc'), panel = f.closest('.app-docs-panel');
+        li.className = 'doc doc-uploaded';
+        var s = li.querySelector('.doc-status'); s.textContent = s.dataset.uploaded;
+        var old = li.querySelector('.doc-ok'); if (old) old.remove();
+        var ok = document.createElement('p'); ok.className = 'doc-ok'; ok.setAttribute('role','status'); ok.textContent = li.querySelector('.doc-name').textContent + ' uploaded. Thank you!';
+        // Keep the form, folded away, so a wrong or unclear file can be sent again until staff verify it.
+        var more = f.closest('.doc-more');
+        if (!more) { more = document.createElement('details'); more.className = 'doc-more'; var sum = document.createElement('summary'); sum.textContent = f.dataset.replace; more.append(sum); f.replaceWith(more); more.append(f); }
+        f.reset(); reset(); more.open = false; more.before(ok);
+        if (!panel.querySelector('.doc-missing, .doc-untracked')) { var done = panel.querySelector('.doc-done'); if (done) done.hidden = false; }
+      })
+      .catch(function(){ reset(); msg(f, 'We couldn’t reach the server. Check your connection and try again.', true); });
+    };
+    reader.readAsDataURL(blob);
+    });
+  });
+})();
+</script>
+{% end_require_js %}

@@ -1,0 +1,12 @@
+{
+  "uid": "jmc_admissions_advisors",
+  "type": "app-function",
+  "config": {
+    "entrypoint": "/app/functions/advisors.js",
+    "secretKeys": ["JMC_ADMISSIONS_SERVICE_KEY"],
+    "endpoint": {
+      "path": "admissions/advisors",
+      "methods": ["POST"]
+    }
+  }
+}

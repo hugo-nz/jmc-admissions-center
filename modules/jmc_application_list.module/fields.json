@@ -1,0 +1,354 @@
+[ {
+  "id" : "heading_1",
+  "name" : "heading_1",
+  "label" : "Heading line 1 (teal)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Your"
+}, {
+  "id" : "heading_2",
+  "name" : "heading_2",
+  "label" : "Heading line 2 (dark)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "applications"
+}, {
+  "id" : "lead",
+  "name" : "lead",
+  "label" : "Handwritten lead",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Open an application to see where it’s up to and upload documents."
+}, {
+  "id" : "detail_path",
+  "name" : "detail_path",
+  "label" : "Application page path",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "/admissions/application"
+}, {
+  "id" : "pipelines",
+  "name" : "pipelines",
+  "label" : "Pipelines to show",
+  "help_text" : "Pipeline names and/or IDs, separated by commas.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "default, Admissions Pipeline"
+}, {
+  "id" : "course_prop",
+  "name" : "course_prop",
+  "label" : "Course property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "course_applied__c"
+}, {
+  "id" : "intake_prop",
+  "name" : "intake_prop",
+  "label" : "Intake property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "preferred_intake_month_year__c"
+}, {
+  "id" : "campus_prop",
+  "name" : "campus_prop",
+  "label" : "Campus property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "campus_attending__c"
+}, {
+  "id" : "required_prop",
+  "name" : "required_prop",
+  "label" : "Required documents property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "jmc_document_status"
+}, {
+  "id" : "uploaded_prop",
+  "name" : "uploaded_prop",
+  "label" : "Uploaded documents property",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "jmc_documents_uploaded"
+}, {
+  "id" : "steps",
+  "name" : "steps",
+  "label" : "Progress steps",
+  "help_text" : "Groups the Admissions Pipeline stages into steps applicants understand. List stage names and/or stage IDs, separated by commas.",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 10,
+    "sorting_label_field" : null,
+    "default" : 6
+  },
+  "children" : [ {
+    "id" : "steps.step_label",
+    "name" : "step_label",
+    "label" : "Step label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Step"
+  }, {
+    "id" : "steps.stages",
+    "name" : "stages",
+    "label" : "Pipeline stages in this step",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "step_label" : "Submitted",
+    "stages" : "New Application, 2870667734, Initial Review / Application Received, 2870667735, Awaiting Information, 2870667736"
+  }, {
+    "step_label" : "Interview",
+    "stages" : "Admissions Interview, 2870667737"
+  }, {
+    "step_label" : "Academic review",
+    "stages" : "Academic Review, 2870667738"
+  }, {
+    "step_label" : "Offer",
+    "stages" : "Offer Sent, 2870667739, Offer Accepted Enrolment Pending, 2870667740"
+  }, {
+    "step_label" : "Enrolling",
+    "stages" : "Invoice Issued, 2947208677, CoE Issued, 2950147540, Enrolment Commenced, 2870667741"
+  }, {
+    "step_label" : "Enrolled",
+    "stages" : "Enrolment Complete, 2870667742"
+  } ]
+}, {
+  "id" : "special_states",
+  "name" : "special_states",
+  "label" : "Stages shown as a message",
+  "help_text" : "Stages that replace the progress steps with a status and message.",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "special_states.stages",
+    "name" : "stages",
+    "label" : "Pipeline stages",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "special_states.status_label",
+    "name" : "status_label",
+    "label" : "Status label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Closed"
+  }, {
+    "id" : "special_states.message",
+    "name" : "message",
+    "label" : "Message",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "stages" : "Deferred, 2870667743",
+    "status_label" : "Deferred",
+    "message" : "Your application has been deferred. We’ll be in touch about your new intake."
+  }, {
+    "stages" : "Closed Lost, closedlost",
+    "status_label" : "Closed",
+    "message" : "This application is closed. Contact Admissions if you have any questions."
+  } ]
+}, {
+  "id" : "action_stages",
+  "name" : "action_stages",
+  "label" : "Stages that need action from the applicant",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Awaiting Information, 2870667736"
+}, {
+  "id" : "id_label",
+  "name" : "id_label",
+  "label" : "Application ID label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Application"
+}, {
+  "id" : "action_label",
+  "name" : "action_label",
+  "label" : "Action needed label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Action needed"
+}, {
+  "id" : "step_word",
+  "name" : "step_word",
+  "label" : "Step label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Step"
+}, {
+  "id" : "unknown_label",
+  "name" : "unknown_label",
+  "label" : "Label when the stage isn’t mapped",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "In progress"
+}, {
+  "id" : "docs_outstanding_label",
+  "name" : "docs_outstanding_label",
+  "label" : "Outstanding documents label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "document(s) still needed"
+}, {
+  "id" : "view_label",
+  "name" : "view_label",
+  "label" : "View link label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "View application"
+}, {
+  "id" : "empty_text",
+  "name" : "empty_text",
+  "label" : "Text when there are no applications",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "You don’t have any applications yet."
+}, {
+  "id" : "empty_link_text",
+  "name" : "empty_link_text",
+  "label" : "Empty state button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Explore courses"
+}, {
+  "id" : "empty_link",
+  "name" : "empty_link",
+  "label" : "Empty state button link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+  "show_advanced_rel_options" : false,
+  "type" : "link",
+  "display_width" : null,
+  "default" : {
+    "url" : {
+      "href" : "/",
+      "type" : "EXTERNAL"
+    },
+    "open_in_new_tab" : false
+  }
+}, {
+  "id" : "style",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "style.background",
+    "name" : "background",
+    "label" : "Background colour",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "white", "White (#FFFFFF)" ], [ "sand", "Beige (#EDEAE7)" ], [ "teal", "Teal (#0E6475)" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "white"
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "background" : "white"
+  }
+} ]

@@ -1,0 +1,49 @@
+<!--
+  templateType: error_page
+  isAvailableForNewContent: true
+  label: JMC – Access denied
+-->
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Access denied | JMC Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Covered+By+Your+Grace&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+{{ standard_header_includes }}
+</head>
+<body>
+{% module "jmc_site_base" path="/custom/content-mcp/modules/jmc_site_base", label="JMC Site Base" %}
+{% set admin_email = site_settings.membershipWebsiteAdmin or "" %}
+<div class="site acc-none">
+{% module "jmc_header" path="/custom/content-mcp/modules/jmc_header", label="JMC Header" %}
+<main id="main-content" class="auth">
+  <section class="auth-wrap">
+    <div class="wrap auth-grid">
+      <div class="auth-brand">
+        <p class="mono auth-eyebrow">Admissions Center</p>
+        <h1 class="auth-h1">Access denied</h1>
+        <p class="lead">Let&rsquo;s get you to the right place.</p>
+        
+      </div>
+      <div class="auth-card">
+        <h2 class="auth-h2">You don&rsquo;t have access</h2>
+        {% set rc = request_contact %}
+        <p class="auth-intro">{% if rc and rc.is_logged_in and rc.email %}You&rsquo;re signed in as <strong>{{ rc.email|escape }}</strong>, but this page isn&rsquo;t available to that account.{% else %}This page isn&rsquo;t available to your account.{% endif %} If you applied with a different email address, sign out and sign in with that one.</p>
+        <div class="auth-actions">
+          <a class="btn btn-primary" href="/admissions">Go to the Admissions Center</a>
+          <a class="btn btn-secondary" href="/_hcms/mem/logout?redirect_url=/_hcms/mem/login">Use a different account</a>
+        </div>
+        <div class="auth-help"><p class="auth-help-in">Need a hand? {% if admin_email %}Email <a href="mailto:{{ admin_email }}">{{ admin_email }}</a>{% else %}Contact the JMC Academy Admissions team{% endif %} and we'll help you get in.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+{% module "jmc_footer" path="/custom/content-mcp/modules/jmc_footer", label="JMC Footer" %}
+</div>
+{{ standard_footer_includes }}
+</body>
+</html>

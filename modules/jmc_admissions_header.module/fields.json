@@ -1,0 +1,128 @@
+[ {
+  "id" : "eyebrow",
+  "name" : "eyebrow",
+  "label" : "Eyebrow",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Admissions Center"
+}, {
+  "id" : "greeting",
+  "name" : "greeting",
+  "label" : "Greeting",
+  "help_text" : "{firstname} is replaced with the applicant’s first name.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Hi {firstname}"
+}, {
+  "id" : "greeting_fallback",
+  "name" : "greeting_fallback",
+  "label" : "Greeting when no first name",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Welcome back"
+}, {
+  "id" : "lead",
+  "name" : "lead",
+  "label" : "Handwritten lead",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Track your applications and send us the documents we need."
+}, {
+  "id" : "help_text",
+  "name" : "help_text",
+  "label" : "Help text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Questions about your application?"
+}, {
+  "id" : "help_link_text",
+  "name" : "help_link_text",
+  "label" : "Help link text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Contact Admissions"
+}, {
+  "id" : "help_link",
+  "name" : "help_link",
+  "label" : "Help link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+  "show_advanced_rel_options" : false,
+  "type" : "link",
+  "display_width" : null,
+  "default" : {
+    "url" : {
+      "href" : "#",
+      "type" : "EXTERNAL"
+    },
+    "open_in_new_tab" : false
+  }
+}, {
+  "id" : "logout_label",
+  "name" : "logout_label",
+  "label" : "Log out label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Log out"
+}, {
+  "id" : "logout_redirect",
+  "name" : "logout_redirect",
+  "label" : "After logging out, go to",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "/admissions"
+}, {
+  "id" : "style",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "style.background",
+    "name" : "background",
+    "label" : "Background colour",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "white", "White (#FFFFFF)" ], [ "sand", "Beige (#EDEAE7)" ], [ "teal", "Teal (#0E6475)" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "teal"
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "background" : "teal"
+  }
+} ]

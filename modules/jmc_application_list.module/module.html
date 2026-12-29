@@ -1,0 +1,60 @@
+{% set bgc = {"sand":" bg-sand","teal":" bg-struct"} %}{% set rc = request_contact %}
+{% set logged = rc and rc.is_logged_in %}
+{% set cid = (rc.hs_object_id or rc.vid or rc.contact_vid) if logged else "" %}
+{% set plist = [] %}{% for p in ["dealname","dealstage","pipeline","hs_object_id", module.course_prop, module.intake_prop, module.campus_prop, module.required_prop, module.uploaded_prop] %}{% if p %}{% do plist.append(p) %}{% endif %}{% endfor %}{% set props = plist|join(",") %}
+{% set deals = [] %}
+{% if logged and cid %}
+  {% set q = crm_associations(cid, "HUBSPOT_DEFINED", 4, "limit=50", props) %}
+  {% set deals = q.results if q and q.results else [] %}
+{% elif is_in_editor %}
+  {% set deals = [
+    {"hs_object_id":"10001","dealname":"Sample application","dealstage":"Awaiting Information","pipeline":"default","course_applied__c":"Film & Television Production","preferred_intake_month_year__c":"February 2027","campus_attending__c":"Sydney","jmc_document_status":"Document 1;Document 2","jmc_documents_uploaded":"Document 1"},
+    {"hs_object_id":"10002","dealname":"Sample application 2","dealstage":"Offer Sent","pipeline":"default","course_applied__c":"Music Production","preferred_intake_month_year__c":"May 2027","campus_attending__c":"Melbourne","jmc_document_status":"","jmc_documents_uploaded":""}] %}
+{% endif %}
+{% set rdef = crm_property_definition("deal", module.required_prop) %}
+{% set dopts = rdef.options if rdef and rdef.options else [] %}
+{% set n = module.steps|length %}
+<section class="mod sec adm-list{{ bgc[module.style.background] }}">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-sec"><span class="w1">{{ module.heading_1 }}</span> <span class="w2">{{ module.heading_2 }}</span></h2>{% if module.lead %}<p class="lead">{{ module.lead }}</p>{% endif %}</div>
+    {% if is_in_editor %}<p class="adm-note">Editor preview: showing sample applications. Logged-in applicants see their own applications from the {{ module.pipelines }} pipeline.</p>{% endif %}
+    {% if not logged and not is_in_editor %}
+      <div class="adm-empty"><p>Please log in to see your applications.</p><a class="btn btn-primary" href="/_hcms/mem/login?redirect_url={{ request.path|urlencode }}">Log in</a></div>
+    {% else %}
+    {% set shown = [] %}
+    <div class="app-cards">
+    {% for d in deals %}
+      {% set pv = (d.pipeline or "")|string|trim|lower %}{% set pok = [] %}{% for x in (module.pipelines or "").split(",") %}{% if x|trim|lower == pv %}{% do pok.append(1) %}{% endif %}{% endfor %}
+      {% if pok %}
+      {% do shown.append(1) %}
+      {% set st = (d.dealstage or "")|string|replace("&amp;", "&")|trim|lower %}
+  {% set stepi = [] %}{% for s in module.steps %}{% set si = loop.index0 %}{% for x in (s.stages or "").split(",") %}{% if x|trim|lower == st and st %}{% do stepi.append(si) %}{% endif %}{% endfor %}{% endfor %}
+  {% set spec = [] %}{% for s in module.special_states %}{% for x in (s.stages or "").split(",") %}{% if x|trim|lower == st and st %}{% do spec.append(s) %}{% endif %}{% endfor %}{% endfor %}
+  {% set act = [] %}{% for x in (module.action_stages or "").split(",") %}{% if x|trim|lower == st and st %}{% do act.append(1) %}{% endif %}{% endfor %}
+      {% set v_req = d[module.required_prop] %}{% set its_req = [] %}{% if v_req is string %}{% set s_req = v_req|replace("&amp;", "&") %}{% for it in s_req.split(";") %}{% do its_req.append(it) %}{% endfor %}{% elif v_req %}{% for it in v_req %}{% do its_req.append(it|string|replace("&amp;", "&")) %}{% endfor %}{% endif %}{% set f_req = (its_req|first or "")|string|trim %}{% if its_req|length == 1 and f_req is string_startingwith "[" and f_req is string_endingwith "]" %}{% set its_req = [] %}{% set b_req = f_req|replace("[", "")|replace("]", "") %}{% for it in b_req.split(",") %}{% do its_req.append(it) %}{% endfor %}{% endif %}{% set req = [] %}{% for it in its_req %}{% set itn = it|trim %}{% if itn %}{% set om = [] %}{% for oo in dopts %}{% if itn == (oo.value|string) or itn|lower == (oo.label|string|lower) %}{% do om.append(oo.value|string) %}{% endif %}{% endfor %}{% do req.append(om|first if om else itn) %}{% endif %}{% endfor %}
+      {% set v_upl = d[module.uploaded_prop] %}{% set its_upl = [] %}{% if v_upl is string %}{% set s_upl = v_upl|replace("&amp;", "&") %}{% for it in s_upl.split(";") %}{% do its_upl.append(it) %}{% endfor %}{% elif v_upl %}{% for it in v_upl %}{% do its_upl.append(it|string|replace("&amp;", "&")) %}{% endfor %}{% endif %}{% set f_upl = (its_upl|first or "")|string|trim %}{% if its_upl|length == 1 and f_upl is string_startingwith "[" and f_upl is string_endingwith "]" %}{% set its_upl = [] %}{% set b_upl = f_upl|replace("[", "")|replace("]", "") %}{% for it in b_upl.split(",") %}{% do its_upl.append(it) %}{% endfor %}{% endif %}{% set upl = [] %}{% for it in its_upl %}{% set itn = it|trim %}{% if itn %}{% set om = [] %}{% for oo in dopts %}{% if itn == (oo.value|string) or itn|lower == (oo.label|string|lower) %}{% do om.append(oo.value|string) %}{% endif %}{% endfor %}{% do upl.append(om|first if om else itn) %}{% endif %}{% endfor %}
+      {% set missing = [] %}{% for r in req %}{% if r not in upl %}{% do missing.append(r) %}{% endif %}{% endfor %}
+      {% set did = (d.hs_object_id or d.id)|string %}
+      {% set course = d[module.course_prop] or d.dealname %}
+      {% set cur = stepi|last if stepi else -1 %}
+      <a class="app-card" href="{{ module.detail_path }}?id={{ did }}">
+        <div class="app-card-top"><span class="mono">{{ module.id_label }} {{ did }}</span>
+          {% if act or missing %}<span class="adm-chip adm-chip-action">{{ module.action_label }}</span>{% endif %}</div>
+        <h3 class="app-course">{{ course }}</h3>
+        <p class="app-meta mono">{% if d[module.intake_prop] %}<span>{{ d[module.intake_prop] }}</span>{% endif %}{% if d[module.campus_prop] %}<span>{{ d[module.campus_prop] }}</span>{% endif %}</p>
+        {% if spec %}
+          <p class="app-status"><span class="adm-chip adm-chip-muted">{{ (spec|first).status_label }}</span></p>
+        {% else %}
+          <p class="app-status"><span class="adm-chip">{{ module.steps[cur].step_label if cur >= 0 else module.unknown_label }}</span>{% if cur >= 0 %}<span class="app-step mono">{{ module.step_word }} {{ cur + 1 }} / {{ n }}</span>{% endif %}</p>
+          <div class="app-prog" aria-hidden="true">{% for s in module.steps %}<span class="{% if loop.index0 <= cur %}on{% endif %}"></span>{% endfor %}</div>
+        {% endif %}
+        {% if missing %}<p class="app-docs">{{ missing|length }} {{ module.docs_outstanding_label }}</p>{% endif %}
+        <span class="app-go">{{ module.view_label }} <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      {% endif %}
+    {% endfor %}
+    </div>
+    {% if not shown %}<div class="adm-empty"><p>{{ module.empty_text }}</p>{% if module.empty_link_text %}<a class="btn btn-primary" href="{{ module.empty_link.url.href }}">{{ module.empty_link_text }}</a>{% endif %}</div>{% endif %}
+    {% endif %}
+  </div>
+</section>

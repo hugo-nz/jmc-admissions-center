@@ -1,0 +1,12 @@
+{
+  "uid": "jmc_admissions_upload",
+  "type": "app-function",
+  "config": {
+    "entrypoint": "/app/functions/upload-document.js",
+    "secretKeys": [],
+    "endpoint": {
+      "path": "admissions/upload",
+      "methods": ["POST"]
+    }
+  }
+}

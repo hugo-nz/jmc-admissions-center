@@ -1,0 +1,8 @@
+{
+  "global" : false,
+  "content_types" : [ "ANY" ],
+  "host_template_types" : [ "ANY" ],
+  "module_id" : 415096313328,
+  "label" : "JMC Application List",
+  "is_available_for_new_content" : true
+}

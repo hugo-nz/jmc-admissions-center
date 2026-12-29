@@ -1,0 +1,48 @@
+<!--
+  templateType: membership_self_register_verification_page
+  isAvailableForNewContent: true
+  label: JMC – Self-registration verification
+-->
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Verify your email | JMC Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Covered+By+Your+Grace&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+{{ standard_header_includes }}
+</head>
+<body>
+{% module "jmc_site_base" path="/custom/content-mcp/modules/jmc_site_base", label="JMC Site Base" %}
+{% set admin_email = site_settings.membershipWebsiteAdmin or "" %}
+<div class="site acc-none">
+{% module "jmc_header" path="/custom/content-mcp/modules/jmc_header", label="JMC Header" %}
+<main id="main-content" class="auth">
+  <section class="auth-wrap">
+    <div class="wrap auth-grid">
+      <div class="auth-brand">
+        <p class="mono auth-eyebrow">Admissions Center</p>
+        <h1 class="auth-h1">Verify your email</h1>
+        <p class="lead">Nearly done &mdash; we just need to check it&rsquo;s you.</p>
+        
+      </div>
+      <div class="auth-card">
+        <h2 class="auth-h2">Check your email</h2>
+        <p class="auth-intro">Thanks for signing up. We&rsquo;ve sent a verification email to the address you registered with &mdash; open it and select the link to confirm your account.</p>
+        <div class="auth-note">It can take a few minutes to arrive. Can&rsquo;t see it? Check your junk or promotions folder.</div>
+        <div class="auth-actions">
+          <a class="btn btn-secondary" href="/_hcms/mem/login">Back to sign in</a>
+        </div>
+        <div class="auth-help"><p class="auth-help-in">Need a hand? {% if admin_email %}Email <a href="mailto:{{ admin_email }}">{{ admin_email }}</a>{% else %}Contact the JMC Academy Admissions team{% endif %} and we'll help you get in.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+{% module "jmc_footer" path="/custom/content-mcp/modules/jmc_footer", label="JMC Footer" %}
+</div>
+{{ standard_footer_includes }}
+</body>
+</html>
